@@ -1,7 +1,5 @@
-// lib/projects.ts
-import { mkdir, readFile, writeFile, rename } from 'fs/promises';
-import path from 'path';
 import { revalidatePath } from 'next/cache';
+import { getPage, savePage } from './db';
 
 export type Stat = { value: string; label: string; suffix?: string };
 export type Project = {
@@ -74,8 +72,7 @@ export const DEFAULT_PROJECTS: ProjectsContent = {
     title: 'Proof of delivery, ',
     titleHighlight: 'project by project.',
     subtitle: 'engineering · relief logistics · agriculture · mining',
-    intro:
-      'A growing record of work across South Sudan\u2019s core sectors \u2014 each project scoped, priced and documented before work begins, executed to international standards, and handed over with verified quantities and signed milestones.',
+    intro: 'A growing record of work across South Sudan\u2019s core sectors \u2014 each project scoped, priced and documented before work begins, executed to international standards, and handed over with verified quantities and signed milestones.',
     image: U('photo-1504307651254-35680f356dfd', 2000),
     stats: [
       { value: '8', label: 'Portfolio Projects' },
@@ -306,8 +303,7 @@ export const DEFAULT_PROJECTS: ProjectsContent = {
     label: 'The Delivery Record',
     title: 'Numbers that ',
     titleHighlight: 'hold up to scrutiny.',
-    subtitle:
-      'Every engagement closes with verified quantities, signed milestones and complete documentation. This is the ledger we keep \u2014 and the standard every new project is measured against.',
+    subtitle: 'Every engagement closes with verified quantities, signed milestones and complete documentation. This is the ledger we keep \u2014 and the standard every new project is measured against.',
     image: U('photo-1523848309072-c199db53f137', 1400),
     stats: [
       { value: '8', label: 'Projects in Portfolio' },
@@ -325,8 +321,7 @@ export const DEFAULT_PROJECTS: ProjectsContent = {
   cta: {
     title: 'Have a project in mind? ',
     titleHighlight: 'Let\u2019s scope it properly.',
-    body:
-      'Send us the brief \u2014 sector, site and timeline \u2014 and we will come back with a scope, a budget view and a delivery plan.',
+    body: 'Send us the brief \u2014 sector, site and timeline \u2014 and we will come back with a scope, a budget view and a delivery plan.',
     ctaLabel: 'Submit a project brief',
     image: U('photo-1504307651254-35680f356dfd', 2000),
   },
@@ -336,9 +331,6 @@ export const DEFAULT_PROJECTS: ProjectsContent = {
     address: 'City Mall, Juba, South Sudan',
   },
 };
-
-const DATA_DIR = path.join(process.cwd(), '.data');
-const FILE = path.join(DATA_DIR, 'projects.json');
 
 function mergeDeep(base: unknown, patch: unknown): unknown {
   if (Array.isArray(base)) return Array.isArray(patch) ? patch : base;
@@ -358,8 +350,11 @@ function mergeDeep(base: unknown, patch: unknown): unknown {
 
 export async function getProjectsContent(): Promise<ProjectsContent> {
   try {
-    const raw = await readFile(FILE, 'utf8');
-    return mergeDeep(DEFAULT_PROJECTS, JSON.parse(raw)) as ProjectsContent;
+    const saved = await getPage('projects');
+    if (saved && typeof saved === 'object') {
+      return mergeDeep(DEFAULT_PROJECTS, saved) as ProjectsContent;
+    }
+    return DEFAULT_PROJECTS;
   } catch {
     return DEFAULT_PROJECTS;
   }
@@ -367,10 +362,7 @@ export async function getProjectsContent(): Promise<ProjectsContent> {
 
 export async function saveProjectsContent(input: unknown): Promise<ProjectsContent> {
   const merged = mergeDeep(DEFAULT_PROJECTS, input) as ProjectsContent;
-  await mkdir(DATA_DIR, { recursive: true });
-  const tmp = `${FILE}.tmp`;
-  await writeFile(tmp, JSON.stringify(merged, null, 2), 'utf8');
-  await rename(tmp, FILE);
-  revalidatePath('/projects');
+  await savePage('projects', merged);
+  try { revalidatePath('/projects'); } catch { /* best-effort */ }
   return merged;
 }

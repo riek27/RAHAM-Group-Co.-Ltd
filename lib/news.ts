@@ -1,7 +1,5 @@
-// lib/news.ts
-import { mkdir, readFile, writeFile, rename } from 'fs/promises';
-import path from 'path';
 import { revalidatePath } from 'next/cache';
+import { getPage, savePage } from './db';
 
 export type Stat = { value: string; label: string; suffix?: string };
 export type NewsArticle = {
@@ -67,8 +65,7 @@ export const DEFAULT_NEWS: NewsContent = {
     title: 'News from ',
     titleHighlight: 'the ground up.',
     subtitle: 'stories · milestones · announcements',
-    intro:
-      'Dispatches from our farms, sites, warehouses and trading desks \u2014 what RAHAM Group is building, delivering and learning across South Sudan, written by the teams doing the work.',
+    intro: 'Dispatches from our farms, sites, warehouses and trading desks \u2014 what RAHAM Group is building, delivering and learning across South Sudan, written by the teams doing the work.',
     image: U('photo-1477959858617-67f85cf4f1df', 2000),
     ctaPrimary: 'Pitch a story',
     ctaSecondary: 'Read the latest',
@@ -87,8 +84,7 @@ export const DEFAULT_NEWS: NewsContent = {
         date: '2026-12-10',
         author: 'RAHAM Communications',
         readTime: '4 min read',
-        excerpt:
-          'The 12,000 m\u00B2 design-and-build development has been handed over with full as-built documentation, creating more than 250 local jobs during construction and adding a major commercial landmark to central Juba.',
+        excerpt: 'The 12,000 m\u00B2 design-and-build development has been handed over with full as-built documentation, creating more than 250 local jobs during construction and adding a major commercial landmark to central Juba.',
         image: U('photo-1541888946425-d81bb19240f5', 1200),
         body: [
           'RAHAM Group has completed and handed over the City Mall Commercial Complex in central Juba, delivering 12,000 square metres of lettable commercial space across a multi-storey frame built to international structural codes. The project was executed as a single design-and-build contract, keeping one accountable team from foundation to commissioning.',
@@ -105,8 +101,7 @@ export const DEFAULT_NEWS: NewsContent = {
         date: '2026-11-28',
         author: 'Rabbai Agro Desk',
         readTime: '3 min read',
-        excerpt:
-          'Rabbai Agro\u2019s mechanised grain programme in Rejaf has brought in its second sorghum and maize harvest, with outgrower yields rising across the 850-farmer network and new drying and storage capacity coming online.',
+        excerpt: 'Rabbai Agro\u2019s mechanised grain programme in Rejaf has brought in its second sorghum and maize harvest, with outgrower yields rising across the 850-farmer network and new drying and storage capacity coming online.',
         image: U('photo-1625246333195-78d9c38ad449', 1200),
         body: [
           'Rabbai Agro Co. Ltd has completed the second harvest on its 1,200-hectare mechanised grain farm in Rejaf, Central Equatoria, with sorghum and maize yields improving on both the commercial block and the surrounding outgrower network of more than 850 smallholder farmers.',
@@ -123,8 +118,7 @@ export const DEFAULT_NEWS: NewsContent = {
         date: '2026-11-14',
         author: 'Alubol Mining Desk',
         readTime: '4 min read',
-        excerpt:
-          'Alubol Mining has formalised fair-price purchasing and full chain-of-custody documentation with artisanal cooperatives representing more than 350 miners \u2014 a binding commitment to conflict-free, traceable gold.',
+        excerpt: 'Alubol Mining has formalised fair-price purchasing and full chain-of-custody documentation with artisanal cooperatives representing more than 350 miners \u2014 a binding commitment to conflict-free, traceable gold.',
         image: U('photo-1610375461246-83df859d849d', 1200),
         body: [
           'Alubol Mining & Investment Co. Ltd has signed a traceability and fair-pricing pact with artisanal mining cooperatives representing more than 350 miners across its operating regions, formalising the responsible-sourcing practices the company has built its gold trading around.',
@@ -141,8 +135,7 @@ export const DEFAULT_NEWS: NewsContent = {
     label: 'Media & Press',
     title: 'One newsroom, ',
     titleHighlight: 'straight answers.',
-    subtitle:
-      'Journalists, researchers and partners can reach the group communications office directly \u2014 we respond with verified information, not holding statements.',
+    subtitle: 'Journalists, researchers and partners can reach the group communications office directly \u2014 we respond with verified information, not holding statements.',
     image: U('photo-1581094794329-c8112a89af12', 1400),
     points: [
       'Interview requests answered within one working day',
@@ -159,8 +152,7 @@ export const DEFAULT_NEWS: NewsContent = {
   cta: {
     title: 'Stay close to ',
     titleHighlight: 'what we build next.',
-    body:
-      'For announcements, partnership news or a story you think we should tell \u2014 the newsroom desk is open.',
+    body: 'For announcements, partnership news or a story you think we should tell \u2014 the newsroom desk is open.',
     ctaLabel: 'Contact the newsroom',
     image: U('photo-1477959858617-67f85cf4f1df', 2000),
   },
@@ -170,9 +162,6 @@ export const DEFAULT_NEWS: NewsContent = {
     address: 'City Mall, Juba, South Sudan',
   },
 };
-
-const DATA_DIR = path.join(process.cwd(), '.data');
-const FILE = path.join(DATA_DIR, 'news.json');
 
 function mergeDeep(base: unknown, patch: unknown): unknown {
   if (Array.isArray(base)) return Array.isArray(patch) ? patch : base;
@@ -192,8 +181,11 @@ function mergeDeep(base: unknown, patch: unknown): unknown {
 
 export async function getNewsContent(): Promise<NewsContent> {
   try {
-    const raw = await readFile(FILE, 'utf8');
-    return mergeDeep(DEFAULT_NEWS, JSON.parse(raw)) as NewsContent;
+    const saved = await getPage('news');
+    if (saved && typeof saved === 'object') {
+      return mergeDeep(DEFAULT_NEWS, saved) as NewsContent;
+    }
+    return DEFAULT_NEWS;
   } catch {
     return DEFAULT_NEWS;
   }
@@ -201,10 +193,7 @@ export async function getNewsContent(): Promise<NewsContent> {
 
 export async function saveNewsContent(input: unknown): Promise<NewsContent> {
   const merged = mergeDeep(DEFAULT_NEWS, input) as NewsContent;
-  await mkdir(DATA_DIR, { recursive: true });
-  const tmp = `${FILE}.tmp`;
-  await writeFile(tmp, JSON.stringify(merged, null, 2), 'utf8');
-  await rename(tmp, FILE);
-  revalidatePath('/news');
+  await savePage('news', merged);
+  try { revalidatePath('/news'); } catch { /* best-effort */ }
   return merged;
 }
