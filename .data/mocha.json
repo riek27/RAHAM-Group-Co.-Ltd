@@ -1,0 +1,273 @@
+{
+  "hero": {
+    "badge": "Mocha Enterprises Co. Ltd",
+    "title": "International tarde & ",
+    "titleHighlight": "investment facilitation",
+    "subtitle": "connecting South Sudan to global markets",
+    "intro": "Mocha Enterprises specialises in import/export services and investment facilitation, serving as the commercial bridge between South Sudan and international markets. We turn complex cross-border transactions into reliable, documented, on-time deliveries.",
+    "image": "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=2000&q=80",
+    "stats": [
+      {
+        "value": "25+",
+        "label": "Active Trade Lanes"
+      },
+      {
+        "value": "3",
+        "label": "Countries of Operation"
+      },
+      {
+        "value": "12k",
+        "label": "Tonnes Moved Annually"
+      },
+      {
+        "value": "15+",
+        "label": "Years in Trade"
+      }
+    ],
+    "ctaPrimary": "Discuss a shipment",
+    "ctaSecondary": "Explore investment"
+  },
+  "about": {
+    "label": "About Mocha Enterprises",
+    "title": "A bridge between markets ",
+    "titleHighlight": "that others find hard to reach.",
+    "body1": "Mocha Enterprises Co. Ltd specialises in import/export services and investment facilitation, serving as a bridge between South Sudan and international markets. We leverage an extensive network of suppliers, freight forwarders and clearing agents to create trade opportunities that drive economic growth and development.",
+    "body2": "Our expertise spans multiple product categories, and we have established reliable supply chains for both essential commodities and specialised products. We understand the unique challenges of trading in South Sudan — customs procedures, logistics bottlenecks, documentation requirements — and have built the systems to navigate them cleanly.",
+    "body3": "Beyond traditional trading, we actively identify and develop investment opportunities that align with South Sudan’s economic development priorities, connecting international investors with credible local ventures.",
+    "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
+    "checks": [
+      "End-to-end import/export handling",
+      "Customs clearance and duty exemption processing",
+      "Regional logistics network across East Africa",
+      "Investment matchmaking and due-diligence support",
+      "Trade documentation to international standards",
+      "Multi-modal routing: road, river, air and sea"
+    ]
+  },
+  "products": {
+    "label": "Product Categories",
+    "title": "Diverse range for ",
+    "titleHighlight": "import and export",
+    "subtitle": "Four trading lines covering the goods South Sudan’s economy depends on.",
+    "items": [
+      {
+        "icon": "shopping-bag",
+        "title": "Consumer Goods",
+        "desc": "Import of household items, electronics, clothing and other consumer products to meet local market demand.",
+        "examples": [
+          "Household goods",
+          "Electronics & appliances",
+          "Clothing & textiles",
+          "Food and beverages"
+        ],
+        "image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "icon": "factory",
+        "title": "Industrial Supplies",
+        "desc": "Machinery, equipment, raw materials and industrial inputs to support local manufacturing and construction.",
+        "examples": [
+          "Construction materials",
+          "Industrial machinery",
+          "Raw materials & inputs",
+          "Safety equipment"
+        ],
+        "image": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "icon": "truck",
+        "title": "Automotive & Parts",
+        "desc": "Vehicles, spare parts and automotive equipment for personal and commercial use across the region.",
+        "examples": [
+          "Commercial vehicles",
+          "Passenger vehicles",
+          "Spare parts & tyres",
+          "Heavy equipment"
+        ],
+        "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "icon": "wheat",
+        "title": "Agricultural Products",
+        "desc": "Export of local agricultural commodities and import of agricultural inputs and equipment.",
+        "examples": [
+          "Grain & cash crops",
+          "Fertiliser & seed",
+          "Agro-processing inputs",
+          "Farm machinery"
+        ],
+        "image": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80"
+      }
+    ]
+  },
+  "process": {
+    "label": "Import / Export Process",
+    "title": "Four steps, ",
+    "titleHighlight": "one counterparty.",
+    "subtitle": "The discipline behind every shipment we handle — you deal with Mocha, we handle the rest.",
+    "items": [
+      {
+        "num": "01",
+        "title": "Market Research & Sourcing",
+        "desc": "Comprehensive market analysis and identification of reliable suppliers or buyers based on product requirements and market conditions.",
+        "points": [
+          "Supplier shortlisting",
+          "Price benchmarking",
+          "Sample coordination",
+          "Reference checks"
+        ]
+      },
+      {
+        "num": "02",
+        "title": "Documentation & Compliance",
+        "desc": "Expert handling of all trade documentation, customs declarations and compliance with import/export regulations.",
+        "points": [
+          "Import/export permits",
+          "Customs declarations",
+          "Certificates of origin",
+          "Duty exemption processing"
+        ]
+      },
+      {
+        "num": "03",
+        "title": "Logistics Coordination",
+        "desc": "End-to-end logistics management including shipping, insurance and inland transportation arrangements.",
+        "points": [
+          "Multi-modal routing",
+          "Cargo insurance",
+          "Container tracking",
+          "Inland transport booking"
+        ]
+      },
+      {
+        "num": "04",
+        "title": "Quality Assurance",
+        "desc": "Quality control inspections and verification to ensure products meet specified standards and requirements.",
+        "points": [
+          "Pre-shipment inspection",
+          "Quantity verification",
+          "Specification checks",
+          "Delivery confirmation"
+        ]
+      }
+    ]
+  },
+  "tradeLanes": {
+    "label": "Regional Trade Network",
+    "title": "The corridors we ",
+    "titleHighlight": "move goods through.",
+    "subtitle": "Established routes with pre-qualified partners at every handover point.",
+    "image": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1400&q=80",
+    "lanes": [
+      {
+        "name": "Northern Corridor",
+        "route": "Mombasa → Kampala → Juba",
+        "desc": "Primary sea-freight gateway for container imports into South Sudan, via road through Kenya and Uganda.",
+        "flag1": "🇰🇪",
+        "flag2": "🇸🇸"
+      },
+      {
+        "name": "Central Corridor",
+        "route": "Dar es Salaam → Kigali → Juba",
+        "desc": "Alternative routing through Tanzania and Rwanda, often faster for project cargo and time-sensitive shipments.",
+        "flag1": "🇹🇿",
+        "flag2": "🇸🇸"
+      },
+      {
+        "name": "Nile River Route",
+        "route": "Kosti → Renk → Juba",
+        "desc": "River transport on the White Nile for bulk commodities and heavy equipment where road access is constrained.",
+        "flag1": "🇸🇩",
+        "flag2": "🇸🇸"
+      },
+      {
+        "name": "Air Freight",
+        "route": "Dubai → Nairobi → Juba",
+        "desc": "Air cargo for high-value, time-critical or medical shipments with door-to-door handling.",
+        "flag1": "🇦🇪",
+        "flag2": "🇸🇸"
+      }
+    ],
+    "stats": [
+      {
+        "value": "4",
+        "label": "Active Corridors"
+      },
+      {
+        "value": "48h",
+        "label": "Average Clearance"
+      },
+      {
+        "value": "99",
+        "label": "On-Time Delivery",
+        "suffix": "%"
+      }
+    ]
+  },
+  "investment": {
+    "label": "Investment Opportunities",
+    "title": "Where capital meets ",
+    "titleHighlight": "credible local execution.",
+    "subtitle": "Mocha identifies and structures investment opportunities across South Sudan’s priority sectors, pairing international capital with vetted local operators.",
+    "body": "South Sudan’s economy is opening to serious long-term investors in agriculture, manufacturing, infrastructure and services. Mocha acts as the local eyes, ears and operating partner — handling sourcing, due diligence, registration and ongoing coordination so the investor can focus on capital and governance.",
+    "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=80",
+    "items": [
+      {
+        "icon": "wheat",
+        "title": "Agribusiness",
+        "desc": "Commercial farming, agro-processing and agricultural value-chain development. Fertile land, growing demand, and government incentives make this the sector with the most near-term upside.",
+        "tags": [
+          "Mechanised farming",
+          "Agro-processing",
+          "Value chains"
+        ],
+        "image": "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        "icon": "factory",
+        "title": "Manufacturing",
+        "desc": "Light manufacturing, assembly operations and import-substitution industries. Most consumer goods are currently imported — local production captures margin and creates jobs.",
+        "tags": [
+          "Assembly",
+          "Import substitution",
+          "Local jobs"
+        ],
+        "image": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        "icon": "landmark",
+        "title": "Infrastructure",
+        "desc": "Public-private partnerships and private investments in roads, utilities, logistics hubs and public buildings.",
+        "tags": [
+          "PPP",
+          "Logistics hubs",
+          "Utilities"
+        ],
+        "image": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        "icon": "hotel",
+        "title": "Services Sector",
+        "desc": "Hospitality, education, healthcare and financial services. A growing middle class and expanding institutional presence are creating sustained demand.",
+        "tags": [
+          "Hospitality",
+          "Education",
+          "Healthcare"
+        ],
+        "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80"
+      }
+    ],
+    "cta": "Discuss an investment mandate"
+  },
+  "cta": {
+    "title": "Open a trade lane ",
+    "titleHighlight": "with confidence.",
+    "body": "Tell Mocha what you buy or sell, and where. You will get a routing, a cost view and a documentation plan within one working day.",
+    "ctaLabel": "Start a trade conversation",
+    "image": "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=2000&q=80"
+  },
+  "contact": {
+    "email": "info-mocha@rahamgroupcoltd.com",
+    "phone": "+211 927 027 056"
+  }
+}

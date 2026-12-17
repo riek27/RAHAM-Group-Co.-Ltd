@@ -1,0 +1,155 @@
+export const rahamDefaults: any = {
+  homepage: {
+    hero: {
+      badge: 'Diversified South Sudanese Group',
+      titleLine1: 'Building',
+      titleAccent: 'Excellence',
+      titleLine2: 'Across',
+      titleAccent2: 'South Sudan',
+      subtitle: 'Raham Group Co. Ltd delivers trusted engineering, trading, agriculture, mining and enterprise solutions.',
+      primaryCtaText: 'Explore Subsidiaries',
+      primaryCtaLink: '/subsidiaries',
+      secondaryCtaText: 'Contact Us',
+      secondaryCtaLink: '/contact',
+      backgroundImage: '/images/hero.jpg',
+      stats: [
+        { value: '5', label: 'Subsidiaries', static: true },
+        { value: '50+', label: 'Projects Delivered' },
+        { value: '100+', label: 'Team Members' },
+      ],
+    },
+    aboutTeaser: {
+      eyebrow: 'About Raham Group',
+      title: 'A holding company',
+      titleAccent: 'built for impact',
+      text: 'We bring together specialized companies under one roof to serve communities, government, and private sector partners across South Sudan.',
+      ctaText: 'Learn More',
+      ctaLink: '/about',
+      image: '/images/about-teaser.jpg',
+    },
+  },
+
+  about: {
+    eyebrow: 'About Us',
+    title: 'Who We Are',
+    titleAccent: 'Raham Group',
+    subtitle: 'One group. Five specialized subsidiaries. A shared commitment to quality and integrity.',
+    image: '/images/about-main.jpg',
+    paragraphs: [
+      'Raham Group Co. Ltd is a multi-sector company operating across South Sudan.',
+      'Our subsidiaries cover engineering, general trading, enterprise services, agriculture, and mining.',
+    ],
+    mission: 'To deliver reliable, high-standard services and products that drive economic growth in South Sudan.',
+    vision: 'To be the leading diversified group in the region, known for integrity, innovation, and excellence.',
+  },
+
+  leadership: {
+    eyebrow: 'Our Team',
+    title: 'Leadership',
+    titleAccent: 'Team',
+    subtitle: 'Experienced leaders guiding Raham Group and its subsidiaries.',
+    members: [
+      { name: 'Managing Director', role: 'Raham Group', bio: 'Leads group strategy and operations.', image: '' },
+      { name: 'Operations Director', role: 'Group Operations', bio: 'Oversees subsidiaries and project delivery.', image: '' },
+      { name: 'Finance Director', role: 'Finance & Administration', bio: 'Manages financial governance and compliance.', image: '' },
+    ],
+  },
+
+  subsidiaries: {
+    eyebrow: 'Our Companies',
+    title: 'Our',
+    titleAccent: 'Subsidiaries',
+    subtitle: 'Five specialized companies working together across key sectors.',
+    items: [
+      {
+        slug: 'ayiikos-engineering',
+        letter: 'A',
+        name: 'Ayiikos Engineering',
+        shortText: 'Engineering, construction and infrastructure solutions.',
+        description: 'Ayiikos Engineering provides civil engineering, construction, and infrastructure development services.',
+        services: ['Civil Engineering', 'Building Construction', 'Infrastructure Works', 'Project Management'],
+        image: '/images/subsidiaries/ayiikos.jpg',
+      },
+      {
+        slug: 'hiba-general-trading',
+        letter: 'H',
+        name: 'Hiba General Trading',
+        shortText: 'Supply chain, procurement and general trading.',
+        description: 'Hiba General Trading supplies quality goods, equipment, and materials to public and private clients.',
+        services: ['General Supplies', 'Procurement', 'Import & Export', 'Logistics'],
+        image: '/images/subsidiaries/hiba.jpg',
+      },
+      {
+        slug: 'mocha-enterprises',
+        letter: 'M',
+        name: 'Mocha Enterprises',
+        shortText: 'Business services and enterprise solutions.',
+        description: 'Mocha Enterprises delivers commercial services, consultancy, and enterprise support.',
+        services: ['Business Consultancy', 'Commercial Services', 'Facility Management'],
+        image: '/images/subsidiaries/mocha.jpg',
+      },
+      {
+        slug: 'rabbai-agro',
+        letter: 'R',
+        name: 'Rabbai Agro',
+        shortText: 'Agriculture, farming and agro-processing.',
+        description: 'Rabbai Agro focuses on agriculture production, processing, and agribusiness.',
+        services: ['Crop Production', 'Agro-Processing', 'Farm Supplies', 'Agribusiness'],
+        image: '/images/subsidiaries/rabbai.jpg',
+      },
+      {
+        slug: 'alubol-mining',
+        letter: 'A',
+        name: 'Alubol Mining',
+        shortText: 'Mining, quarrying and mineral resources.',
+        description: 'Alubol Mining supports responsible extraction and supply of mineral resources.',
+        services: ['Mining Operations', 'Quarrying', 'Mineral Supply', 'Site Safety'],
+        image: '/images/subsidiaries/alubol.jpg',
+      },
+    ],
+  },
+
+  services: {
+    eyebrow: 'What We Do',
+    title: 'Our',
+    titleAccent: 'Services',
+    subtitle: 'Comprehensive solutions across engineering, trading, agriculture, mining and enterprise.',
+    items: [
+      { icon: 'fas fa-drafting-compass', title: 'Engineering & Construction', text: 'Design, build and infrastructure delivery through Ayiikos Engineering.' },
+      { icon: 'fas fa-store', title: 'General Trading & Supply', text: 'Procurement and supply through Hiba General Trading.' },
+      { icon: 'fas fa-briefcase', title: 'Enterprise & Consultancy', text: 'Business services through Mocha Enterprises.' },
+      { icon: 'fas fa-seedling', title: 'Agriculture & Agro-Processing', text: 'Farming and agribusiness through Rabbai Agro.' },
+      { icon: 'fas fa-gem', title: 'Mining & Resources', text: 'Responsible extraction through Alubol Mining.' },
+    ],
+  },
+
+  projects: {
+    eyebrow: 'Our Work',
+    title: 'Featured',
+    titleAccent: 'Projects',
+    subtitle: 'A snapshot of work delivered by Raham Group companies.',
+    items: [
+      { title: 'Infrastructure Upgrade', category: 'Engineering', location: 'Juba', description: 'Road and site infrastructure works.' },
+      { title: 'Bulk Supply Contract', category: 'Trading', location: 'South Sudan', description: 'Equipment and materials procurement.' },
+      { title: 'Agro Production Program', category: 'Agriculture', location: 'Central Equatoria', description: 'Crop production and processing initiative.' },
+    ],
+  },
+
+  news: {
+    eyebrow: 'Updates',
+    title: 'Latest',
+    titleAccent: 'News',
+    subtitle: 'Company announcements and project updates.',
+    items: [],
+  },
+
+  contact: {
+    eyebrow: 'Get in Touch',
+    title: 'Contact',
+    titleAccent: 'Raham Group',
+    subtitle: 'Reach out for partnerships, tenders, or inquiries.',
+    email: 'info@rahamgroup.com',
+    phone: '+211 900 000 000',
+    address: 'Juba, South Sudan',
+  },
+};

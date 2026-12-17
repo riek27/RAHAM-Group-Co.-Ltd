@@ -1,0 +1,200 @@
+{
+  "hero": {
+    "badge": "RAHAM Group · Contact",
+    "title": "Let’s talk ",
+    "titleHighlight": "about what you need.",
+    "subtitle": "one team · three cities · every sector",
+    "intro": "Whether it’s a construction brief, a relief supply chain, a farm programme or a mining mandate — reach the right desk directly, or send one quote request and we’ll route it internally.",
+    "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=2000&q=80",
+    "stats": [
+      {
+        "value": "3",
+        "label": "Offices"
+      },
+      {
+        "value": "3",
+        "label": "Countries"
+      },
+      {
+        "value": "24h",
+        "label": "Response Time"
+      },
+      {
+        "value": "6",
+        "label": "Days a Week"
+      }
+    ],
+    "ctaPrimary": "Request a quote",
+    "ctaSecondary": "Call us now"
+  },
+  "offices": {
+    "label": "Our Offices",
+    "title": "Reach us ",
+    "titleHighlight": "in every city we operate.",
+    "subtitle": "Every line below rings a real desk — tap a number to call, tap an address for directions.",
+    "items": [
+      {
+        "city": "Juba",
+        "country": "South Sudan",
+        "flag": "🇸🇸",
+        "role": "Head Office",
+        "address": "City Mall, Airport Road, Juba, South Sudan",
+        "hours": "Mon–Sat · 8:00 – 18:00",
+        "note": "All subsidiary desks are coordinated from this office.",
+        "phones": [
+          "Main line: +211 927 027 056",
+          "Second line: +211 988 111 520"
+        ],
+        "emails": [
+          "info@rahamgroupcoltd.com"
+        ],
+        "mapQuery": "City Mall, Juba, South Sudan"
+      },
+      {
+        "city": "Nairobi",
+        "country": "Kenya",
+        "flag": "🇰🇪",
+        "role": "Trade & Logistics Desk",
+        "address": "Nairobi, Kenya — regional coordination",
+        "hours": "Mon–Fri · 9:00 – 17:00 (EAT)",
+        "note": "Northern-corridor shipments and supplier meetings.",
+        "phones": [
+          "Via Nairobi: +254 726 127 29"
+        ],
+        "emails": [
+          "info-mocha@rahamgroupcoltd.com"
+        ],
+        "mapQuery": "Nairobi, Kenya"
+      },
+      {
+        "city": "Kampala",
+        "country": "Uganda",
+        "flag": "🇷🇼",
+        "role": "Transit & Clearing Desk",
+        "address": "Kigali, Rwanda — corridor transit",
+        "hours": "Mon–Fri · 9:00 – 17:00 (EAT)",
+        "note": "Customs transit and inland transport handovers.",
+        "phones": [
+          "Via Kigali HQ: +250 791 514 671"
+        ],
+        "emails": [
+          "info-mocha@rahamgroupcoltd.com"
+        ],
+        "mapQuery": "Kigali, Rwanda"
+      }
+    ]
+  },
+  "visit": {
+    "label": "Find Us in Juba",
+    "title": "The head office, ",
+    "titleHighlight": "on the map.",
+    "subtitle": "We’re at City Mall on Airport Road — the easiest landmark in Juba. Open the live map, get directions, or call ahead for a same-day meeting.",
+    "embedUrl": "https://www.openstreetmap.org/export/embed.html?bbox=31.5013%2C4.7994%2C31.6413%2C4.9194&layer=mapnik&marker=4.8594%2C31.5713",
+    "mapTitle": "City Mall · Airport Road · Juba",
+    "points": [
+      "Bring a valid ID for building access",
+      "Ask for RAHAM Group reception at City Mall",
+      "Parking available on site",
+      "Call ahead for same-day meetings"
+    ]
+  },
+  "form": {
+    "label": "Request a Quote",
+    "title": "Tell us the brief, ",
+    "titleHighlight": "get a scoped answer.",
+    "subtitle": "One form reaches the right subsidiary team. Expect a routing, a cost view and next steps within one working day.",
+    "accessKey": "",
+    "subject": "New quote request — RAHAM Group website",
+    "noticeNoKey": "Direct delivery is being connected. For now, submitting opens your email app with the whole brief pre-filled — or use “Copy brief” and send it to info@rahamgroupcoltd.com.",
+    "successTitle": "Brief received — thank you.",
+    "successBody": "Your request is with the RAHAM team. We’ll route it to the right desk and reply within one working day. Urgent? Call the head office directly.",
+    "sectors": [
+      "Engineering & Construction",
+      "Humanitarian & Logistics",
+      "Agriculture & Food Security",
+      "Mining & Investment",
+      "Trade & Investment",
+      "Other / General"
+    ],
+    "budgets": [
+      "Under $50,000",
+      "$50,000 – $250,000",
+      "$250,000 – $1M",
+      "Over $1M",
+      "Not sure yet"
+    ],
+    "timelines": [
+      "Urgent (under 1 month)",
+      "1–3 months",
+      "3–6 months",
+      "6+ months",
+      "Just exploring"
+    ]
+  },
+  "directory": {
+    "label": "Direct Lines",
+    "title": "Skip the queue, ",
+    "titleHighlight": "email the desk you need.",
+    "subtitle": "Each subsidiary runs its own inbox — messages land with the team that will actually do the work.",
+    "items": [
+      {
+        "icon": "building-2",
+        "title": "Group & General",
+        "desc": "Partnerships, media and anything cross-group.",
+        "email": "info@rahamgroupcoltd.com"
+      },
+      {
+        "icon": "ship",
+        "title": "Mocha Enterprises",
+        "desc": "Import/export, trade lanes and customs.",
+        "email": "info-mocha@rahamgroupcoltd.com"
+      },
+      {
+        "icon": "sprout",
+        "title": "Rabbai Agro",
+        "desc": "Farming, livestock and agro-processing.",
+        "email": "info-rabbai@rahamgroupcoltd.com"
+      },
+      {
+        "icon": "gem",
+        "title": "Alubol Mining",
+        "desc": "Gold trading, equipment and mandates.",
+        "email": "info-alubol@rahamgroupcoltd.com"
+      }
+    ]
+  },
+  "faq": {
+    "label": "Before You Write",
+    "title": "Quick answers, ",
+    "titleHighlight": "no waiting.",
+    "subtitle": "The four questions every first conversation starts with.",
+    "items": [
+      {
+        "q": "How fast will I hear back?",
+        "a": "Within one working day. Quote requests are routed to the relevant subsidiary desk the same morning they arrive; urgent briefs flagged in the message are triaged first. If you need an answer today, call the head office — the phone is always the fastest channel."
+      },
+      {
+        "q": "Can I visit the office or a project site?",
+        "a": "Yes. The head office at City Mall, Airport Road in Juba is open Monday to Saturday, 8:00–18:00. Site visits to farms, warehouses or construction works are arranged in advance through the form or by phone — tell us what you want to see and we’ll schedule it with the site team."
+      },
+      {
+        "q": "How do I become a verified supplier?",
+        "a": "Write to the group inbox with your company profile, product lines and references. Our procurement desk runs supplier vetting — registration documents, quality certifications and delivery capacity — and adds approved suppliers to the framework lists used for humanitarian and commercial tenders."
+      },
+      {
+        "q": "Do you support investment mandates end to end?",
+        "a": "Yes — opportunity identification, market research, due diligence, partnership structuring and regulatory guidance across agriculture, mining, logistics and infrastructure. Start with the quote form, choose “Mining & Investment” or “Trade & Investment”, and describe the mandate size and sector."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Prefer to ",
+    "titleHighlight": "talk it through?",
+    "body": "The head office phone is answered six days a week — call either line and ask for the desk you need.",
+    "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=80",
+    "email": "info@rahamgroupcoltd.com",
+    "phone": "+211 927 027 056",
+    "phone2": "+211 988 111 520",
+    "address": "City Mall, Airport Road, Juba, South Sudan"
+  }
+}
