@@ -34,6 +34,48 @@ export default async function AlubolPage() {
             <i data-lucide="arrow-left" className="w-4 h-4" /> Back to RAHAM Group
           </Link>
           <div className="max-w-4xl">
+
+            {/* ── BRAND LOGO ── */}
+            <div className="mb-8 flex flex-wrap items-center gap-4 sm:gap-5 w-fit max-w-full">
+              <div className="relative shrink-0 group">
+                {/* soft gold glow behind card */}
+                <span
+                  className="absolute -inset-2 bg-secondary/35 rounded-2xl blur-xl opacity-60 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none"
+                  aria-hidden="true"
+                />
+
+                {/* fixed-size white logo card */}
+                <div className="relative w-48 sm:w-56 h-14 sm:h-16 rounded-xl bg-white p-1.5 shadow-2xl ring-2 ring-secondary/70 group-hover:ring-secondary transition-all duration-300 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/uploads/2026-12/lumoraalubol.jpeg"
+                    alt="Alubol Mining & Investment Co. Ltd logo"
+                    className="absolute inset-0 w-full h-full object-cover object-center scale-[1.15]"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+
+                {/* accent check badge */}
+                <span
+                  className="absolute -bottom-1.5 -right-1.5 z-10 w-5 h-5 rounded-full bg-secondary border-2 border-primary shadow-lg flex items-center justify-center"
+                  aria-hidden="true"
+                >
+                  <i data-lucide="check" className="w-3 h-3 text-primary" />
+                </span>
+              </div>
+
+              {/* sleek side label */}
+              <div className="hidden sm:flex flex-col justify-center border-l border-white/20 pl-4 sm:pl-5">
+                <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-secondary font-bold">
+                  Part of RAHAM Group
+                </span>
+                <span className="text-xs md:text-sm text-white/75 tracking-wide mt-1">
+                  Mining · Investment · Resource Development
+                </span>
+              </div>
+            </div>
+
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-5 py-2 rounded-full mb-6 border border-white/20">
               <span className="w-2 h-2 bg-secondary rounded-full" />
               <span className="text-sm font-medium tracking-wide">{c.hero.badge}</span>

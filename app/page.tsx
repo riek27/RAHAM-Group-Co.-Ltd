@@ -45,7 +45,7 @@ export default async function HomePage() {
               </h1>
               <p className="text-base md:text-lg text-white/90 max-w-xl mb-8 leading-relaxed">{c.hero.subtitle}</p>
               <div className="flex flex-wrap gap-4">
-                <a href="#contact" className="btn-shine pulse-btn inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary font-bold px-7 py-3.5 rounded-xl transition shadow-xl">{c.hero.primaryCta} <i data-lucide="arrow-right" className="w-5 h-5" /></a>
+                <a href="/contact" className="btn-shine pulse-btn inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary font-bold px-7 py-3.5 rounded-xl transition shadow-xl">{c.hero.primaryCta} <i data-lucide="arrow-right" className="w-5 h-5" /></a>
                 <a href="#subsidiaries" className="inline-flex items-center gap-2 border-2 border-white/40 hover:border-white hover:bg-white/10 text-white font-semibold px-7 py-3.5 rounded-xl transition backdrop-blur-sm"><i data-lucide="building-2" className="w-5 h-5" /> {c.hero.secondaryCta}</a>
               </div>
               <div className="flex flex-wrap gap-6 sm:gap-10 mt-12 pt-6 border-t border-white/20">
@@ -355,7 +355,7 @@ export default async function HomePage() {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {c.services.items.map((s, i) => (
-              <a key={i} href="#contact" className="svc-card reveal group/sv flex flex-col bg-light rounded-2xl p-7 border border-gray-100 hover:border-secondary/50 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300" style={dl(i % 3)}>
+              <a key={i} href="/contact" className="svc-card reveal group/sv flex flex-col bg-light rounded-2xl p-7 border border-gray-100 hover:border-secondary/50 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300" style={dl(i % 3)}>
                 <span className="absolute top-2 right-5 font-heading text-5xl font-bold text-primary/5 select-none" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-5 group-hover/sv:bg-secondary transition-colors"><i data-lucide={s.icon} className="w-6 h-6 text-secondaryDark group-hover/sv:text-primary transition-colors" /></span>
                 <h3 className="font-heading text-xl font-bold text-primary mb-2">{s.title}</h3>
@@ -379,7 +379,7 @@ export default async function HomePage() {
             <div className="relative z-10 shrink-0">
               <div className="flex flex-col sm:flex-row gap-3">
                 <a href="/services" className="btn-shine pulse-btn inline-flex items-center justify-center gap-2 bg-secondary hover:bg-secondaryDark text-primary font-bold px-7 py-3.5 rounded-xl transition shadow-lg">View All Services <i data-lucide="arrow-right" className="w-5 h-5" /></a>
-                <a href="#contact" className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white hover:bg-white/10 text-white font-semibold px-7 py-3.5 rounded-xl transition"><i data-lucide="send" className="w-4 h-4" /> Talk to Our Team</a>
+                <a href="/contact" className="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white hover:bg-white/10 text-white font-semibold px-7 py-3.5 rounded-xl transition"><i data-lucide="send" className="w-4 h-4" /> Talk to Our Team</a>
               </div>
               <p className="text-[11px] uppercase tracking-[0.2em] text-white/40 mt-4 text-center sm:text-right">{c.services.items.length} Service Lines · {subs.length} Companies · {c.contact.offices.length} Countries</p>
             </div>
@@ -417,94 +417,81 @@ export default async function HomePage() {
           <div className="reveal flex justify-center mt-12" style={d('.4s')}>
             <div className="inline-flex flex-wrap items-center justify-center gap-4 bg-white border border-secondary/30 rounded-full pl-7 pr-2 py-2 shadow-sm">
               <span className="text-sm text-gray-600 font-medium">Ready to start step one?</span>
-              <a href="#contact" className="btn-shine inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary text-sm font-bold px-6 py-2.5 rounded-full transition">Start the Conversation <i data-lucide="arrow-right" className="w-4 h-4" /></a>
+              <a href="/contact" className="btn-shine inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary text-sm font-bold px-6 py-2.5 rounded-full transition">Start the Conversation <i data-lucide="arrow-right" className="w-4 h-4" /></a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* PROJECTS */}
-      <section id="projects" className="py-20 md:py-28 bg-white scroll-mt-24 relative overflow-hidden">
+      {/* OUR CAPABILITIES */}
+      <section id="capabilities" className="py-20 md:py-28 bg-white scroll-mt-24 relative overflow-hidden">
         <div className="absolute -top-28 -right-28 w-[460px] h-[460px] bg-secondary/[0.06] rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
         <div className="absolute -bottom-28 -left-28 w-[420px] h-[420px] bg-primary/[0.04] rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-        <span className="absolute top-6 right-0 font-heading font-bold text-[150px] leading-none text-primary/[0.03] select-none pointer-events-none hidden xl:block" aria-hidden="true">PROJECTS</span>
+        <span className="absolute top-6 right-0 font-heading font-bold text-[150px] leading-none text-primary/[0.03] select-none pointer-events-none hidden xl:block" aria-hidden="true">CAPABILITIES</span>
         <div className="pj-dots absolute left-6 top-12 w-36 h-36 rounded-2xl hidden lg:block pointer-events-none" aria-hidden="true" />
+
         <div className="max-w-7xl mx-auto px-6 relative">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14 reveal">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-3 text-goldDeep text-sm uppercase tracking-widest font-semibold"><span className="w-8 h-px bg-secondary/60" />{c.projects.eyebrow}</span>
-              <h2 className="font-heading text-3xl md:text-5xl font-bold text-primary mt-3 mb-4">{c.projects.title}<span className="text-secondary italic">{c.projects.highlight}</span></h2>
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-3 text-goldDeep text-sm uppercase tracking-widest font-semibold">
+                <span className="w-8 h-px bg-secondary/60" />
+                Our Capabilities
+              </span>
+              <h2 className="font-heading text-3xl md:text-5xl font-bold text-primary mt-3 mb-4">
+                What <span className="text-secondary italic">Ayiikos Engineering Delivers</span>
+              </h2>
               <div className="w-16 h-1 bg-secondary rounded mb-5" />
-              <p className="text-gray-600">{c.projects.subtitle}</p>
+              <p className="text-gray-600 leading-relaxed">
+                Ayiikos Engineering Co. Ltd is the operating company of RAHAM Group. We support oil and gas operators, humanitarian organisations and development clients with practical civil works delivered safely and on schedule.
+              </p>
             </div>
-            <a href="/projects" className="btn-shine inline-flex items-center gap-2 bg-primary hover:bg-accent text-white font-semibold px-7 py-3.5 rounded-xl transition shadow-md w-fit">View All Projects <i data-lucide="arrow-right" className="w-4 h-4" /></a>
           </div>
-          {featured && (
-            <article className="pj-card reveal group bg-light rounded-3xl border border-gray-100 hover:border-secondary/40 hover:shadow-2xl mb-6 grid lg:grid-cols-5 overflow-hidden" style={d('.1s')}>
-              <div className="lg:col-span-3 relative overflow-hidden min-h-[320px] lg:min-h-0">
-                <img src={featured.image} alt={featured.title} className="pj-img w-full h-full object-cover absolute inset-0" loading="lazy" decoding="async" />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-primary/10 pointer-events-none" />
-                <span className="absolute top-5 left-5 bg-white/95 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-bold text-primary flex items-center gap-1.5 shadow-md z-10"><i data-lucide={featured.icon} className="w-3.5 h-3.5 text-secondaryDark" /> {featured.category}</span>
-                <span className="absolute top-5 right-5 bg-primary/90 backdrop-blur text-secondary px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest z-10">Featured</span>
-              </div>
-              <div className="lg:col-span-2 p-7 lg:p-9 flex flex-col">
-                <p className="text-[11px] uppercase tracking-[0.25em] text-goldDeep font-bold mb-2 flex items-center gap-2"><i data-lucide="map-pin" className="w-3.5 h-3.5" /> {featured.location}</p>
-                <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary leading-tight mb-2">{featured.title}</h3>
-                <p className="text-xs text-gray-400 mb-4">Delivered by <span className="text-goldDeep font-semibold">{featured.company}</span> · {featured.period}</p>
-                <p className="text-sm text-gray-600 leading-relaxed mb-6">{featured.desc}</p>
-                <div className="grid grid-cols-3 gap-2.5 mb-6">
-                  {featured.stats.map((s, i) => (
-                    <div key={i} className="pj-stat bg-white rounded-xl p-3 text-center border border-gray-100">
-                      <span className="pj-stat-num block font-heading text-2xl font-bold text-secondaryDark">{s.value}</span>
-                      <span className="block text-[10px] uppercase tracking-wider text-gray-500 mt-0.5">{s.label}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-1.5 mb-6">{featured.tags.map((t, i) => <span key={i} className={pill}>{t}</span>)}</div>
-                <a href={featured.doc || `/projects#${featured.anchor}`} {...(featured.doc ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="mt-auto pt-4 border-t border-gray-200/80 flex items-center justify-between">
-                  <span className="text-goldDeep font-semibold text-sm">View Case Study</span>
-                  <span className="w-9 h-9 rounded-full border border-secondary/50 flex items-center justify-center group-hover:bg-secondary group-hover:border-secondary transition-all"><i data-lucide="arrow-up-right" className="w-4 h-4 text-secondaryDark group-hover:text-primary transition-colors" /></span>
-                </a>
-              </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Card 1 — Road and Earthworks */}
+            <article className="pj-card reveal group bg-light rounded-3xl border border-gray-100 hover:border-secondary/40 hover:shadow-2xl p-7 flex flex-col" style={d('.1s')}>
+              <span className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                <i data-lucide="hard-hat" className="w-6 h-6 text-secondary group-hover:text-primary transition-colors" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-primary leading-tight mb-3">Road and Earthworks</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Site clearing, grading, road construction and rehabilitation, borrow pit works and drainage.
+              </p>
             </article>
-          )}
-          <div className="grid md:grid-cols-2 gap-6">
-            {rest.map((p, i) => (
-              <article key={i} className="pj-card reveal group bg-light rounded-3xl border border-gray-100 hover:border-secondary/40 hover:shadow-2xl overflow-hidden flex flex-col" style={dl(i + 2, 0.1)}>
-                <div className="relative overflow-hidden h-64">
-                  <img src={p.image} alt={p.title} className="pj-img w-full h-full object-cover" loading="lazy" decoding="async" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/50 to-transparent pointer-events-none" />
-                  <span className="absolute top-5 left-5 bg-white/95 backdrop-blur px-3.5 py-1.5 rounded-full text-xs font-bold text-primary flex items-center gap-1.5 shadow-md"><i data-lucide={p.icon} className="w-3.5 h-3.5 text-secondaryDark" /> {p.category}</span>
-                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between z-10"><h3 className="font-heading text-2xl font-bold text-white drop-shadow-lg leading-tight">{p.title}</h3></div>
-                </div>
-                <div className="p-7 flex-1 flex flex-col">
-                  <p className="text-[11px] uppercase tracking-[0.25em] text-goldDeep font-bold mb-3 flex items-center gap-2"><i data-lucide="map-pin" className="w-3.5 h-3.5" /> {p.location}</p>
-                  <p className="text-xs text-gray-400 mb-4">Delivered by <span className="text-goldDeep font-semibold">{p.company}</span> · {p.period}</p>
-                  <p className="text-sm text-gray-600 leading-relaxed mb-6">{p.desc}</p>
-                  <div className="grid grid-cols-3 gap-2.5 mb-6">
-                    {p.stats.map((s, x) => (
-                      <div key={x} className="pj-stat bg-white rounded-xl p-3 text-center border border-gray-100">
-                        <span className="pj-stat-num block font-heading text-xl font-bold text-secondaryDark">{s.value}</span>
-                        <span className="block text-[10px] uppercase tracking-wider text-gray-500 mt-0.5">{s.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 mb-6">{p.tags.map((t, x) => <span key={x} className={pill}>{t}</span>)}</div>
-                  <a href={p.doc || `/projects#${p.anchor}`} {...(p.doc ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="mt-auto pt-4 border-t border-gray-200/80 flex items-center justify-between">
-                    <span className="text-goldDeep font-semibold text-sm">View Case Study</span>
-                    <span className="w-9 h-9 rounded-full border border-secondary/50 flex items-center justify-center group-hover:bg-secondary group-hover:border-secondary transition-all"><i data-lucide="arrow-up-right" className="w-4 h-4 text-secondaryDark group-hover:text-primary transition-colors" /></span>
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="reveal mt-14 flex flex-col sm:flex-row items-center justify-between gap-6 bg-primary grain rounded-3xl px-7 py-6 relative overflow-hidden" style={d('.2s')}>
-            <i data-lucide="landmark" className="absolute -right-6 -bottom-6 w-40 h-40 text-white/[0.05] rotate-12 pointer-events-none" aria-hidden="true" />
-            <div className="relative z-10">
-              <p className="text-[11px] uppercase tracking-[0.25em] text-secondary font-bold mb-1">{c.projects.items.length} Projects · {c.sectors.items.length} Sectors · Full Portfolio Available</p>
-              <p className="text-white text-base md:text-lg font-heading">Want to see the full portfolio across all {subs.length} subsidiaries?</p>
-            </div>
-            <a href="/projects" className="btn-shine pulse-btn relative z-10 inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary font-bold px-7 py-3.5 rounded-xl transition shadow-lg whitespace-nowrap">View All Projects <i data-lucide="arrow-right" className="w-5 h-5" /></a>
+
+            {/* Card 2 — Civil and Structural Works */}
+            <article className="pj-card reveal group bg-light rounded-3xl border border-gray-100 hover:border-secondary/40 hover:shadow-2xl p-7 flex flex-col" style={d('.2s')}>
+              <span className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                <i data-lucide="building-2" className="w-6 h-6 text-secondary group-hover:text-primary transition-colors" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-primary leading-tight mb-3">Civil and Structural Works</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Reinforced concrete foundations, buildings, retrofit and rehabilitation works, with design and BOQ preparation.
+              </p>
+            </article>
+
+            {/* Card 3 — Fencing and Site Security Works */}
+            <article className="pj-card reveal group bg-light rounded-3xl border border-gray-100 hover:border-secondary/40 hover:shadow-2xl p-7 flex flex-col" style={d('.3s')}>
+              <span className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                <i data-lucide="shield-check" className="w-6 h-6 text-secondary group-hover:text-primary transition-colors" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-primary leading-tight mb-3">Fencing and Site Security Works</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Perimeter safety fencing, razor-wire and chain-link fencing, and site protection works for operational facilities.
+              </p>
+            </article>
+
+            {/* Card 4 — Plant Hire and Site Support */}
+            <article className="pj-card reveal group bg-light rounded-3xl border border-gray-100 hover:border-secondary/40 hover:shadow-2xl p-7 flex flex-col" style={d('.4s')}>
+              <span className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mb-6 group-hover:bg-secondary transition-colors">
+                <i data-lucide="truck" className="w-6 h-6 text-secondary group-hover:text-primary transition-colors" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-primary leading-tight mb-3">Plant Hire and Site Support</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Earthmoving equipment, manpower supply and site support services.
+              </p>
+              {/* Equipment list placeholder — paste your list here when ready */}
+            </article>
           </div>
         </div>
       </section>
@@ -674,7 +661,7 @@ export default async function HomePage() {
           <h2 className="font-heading text-3xl md:text-5xl font-bold text-white mt-3 mb-5">{c.finalCta.titleA}<span className="text-secondary">{c.finalCta.highlight}</span>{c.finalCta.titleB}</h2>
           <p className="text-white/75 max-w-xl mx-auto mb-8 text-sm md:text-base">{c.finalCta.subtitle}</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="#contact" className="btn-shine pulse-btn inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary font-bold px-7 py-3.5 rounded-xl transition shadow-xl">Contact Us Today <i data-lucide="arrow-right" className="w-4 h-4" /></a>
+            <a href="/contact" className="btn-shine pulse-btn inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary font-bold px-7 py-3.5 rounded-xl transition shadow-xl">Contact Us Today <i data-lucide="arrow-right" className="w-4 h-4" /></a>
             <a href={`mailto:${mail}`} className="inline-flex items-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold px-7 py-3.5 rounded-xl transition"><i data-lucide="mail" className="w-4 h-4" /> {mail}</a>
           </div>
         </div>

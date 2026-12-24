@@ -8,6 +8,34 @@ import SocialIcon from './SocialIcon';
 
 const telHref = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`;
 
+/* ---------- Route resolution (prevents hash-only links from dead-ending) ---------- */
+const ROUTE_MAP: Record<string, string> = {
+  '#home': '/',
+  '#about': '/about',
+  '#services': '/services',
+  '#projects': '/projects',
+  '#leadership': '/leadership',
+  '#news': '/news',
+  '#contact': '/contact',
+  // Section anchors reused as nav items map to the page that owns that section
+  '#sectors': '/services',
+  '#approach': '/services',
+  // Home-only sections — no /subsidiaries overview page exists.
+  // Individual subsidiaries live at /subsidiaries/[slug] and are supplied
+  // via settings.subsidiaries.items[].href (Ayiikos, Hiba, Mocha, Rabbai, Alubol).
+  '#subsidiaries': '/#subsidiaries',
+  '#capabilities': '/#capabilities',
+};
+
+function resolveHref(href?: string): string {
+  if (!href) return '/';
+  return href.startsWith('#') ? (ROUTE_MAP[href] ?? href) : href;
+}
+
+// Exact match only — do NOT treat /subsidiaries/ayiikos-engineering etc. as the dropdown parent
+const isSubsidiariesLink = (href?: string): boolean =>
+  !!href && (href === '#subsidiaries' || href === '/subsidiaries');
+
 /* ---------- Defensive merge helpers ---------- */
 
 function pick<T extends object>(obj: unknown): Partial<T> {
@@ -148,7 +176,7 @@ export default function Header({ settings }: { settings?: SiteSettings }) {
 
             <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
               {nav.links.map((l, i) =>
-                l.href === '#subsidiaries' ? (
+                isSubsidiariesLink(l.href) ? (
                   <div key={i} className="relative group dropdown-wrapper">
                     <button type="button" className="dropdown-toggle nav-link relative text-sm font-medium text-gray-700 hover:text-primary flex items-center gap-1" aria-expanded="false" aria-haspopup="true">
                       {l.label} <i data-lucide="chevron-down" className="w-4 h-4 dd-chevron" />
@@ -156,7 +184,7 @@ export default function Header({ settings }: { settings?: SiteSettings }) {
                     <div className="dropdown-content absolute top-full left-1/2 -translate-x-1/2 pt-4 w-72 z-50">
                       <div className="bg-white rounded-2xl shadow-xl border border-gray-100 py-2 overflow-hidden">
                         {subs.map((sub) => (
-                          <Link key={sub.href} href={sub.href} className="flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 hover:bg-warm hover:text-primary transition">
+                          <Link key={sub.href} href={resolveHref(sub.href)} className="flex items-center gap-3 px-5 py-2.5 text-sm text-gray-600 hover:bg-warm hover:text-primary transition">
                             <span className="w-7 h-7 rounded-md bg-primary text-secondary text-xs font-heading font-bold flex items-center justify-center">{sub.letter}</span>
                             {sub.label}
                           </Link>
@@ -165,13 +193,13 @@ export default function Header({ settings }: { settings?: SiteSettings }) {
                     </div>
                   </div>
                 ) : (
-                  <Link key={i} href={l.href} className="nav-link relative text-sm font-medium text-gray-700 hover:text-primary transition">{l.label}</Link>
+                  <Link key={i} href={resolveHref(l.href)} className="nav-link relative text-sm font-medium text-gray-700 hover:text-primary transition">{l.label}</Link>
                 ),
               )}
             </nav>
 
             <div className="hidden lg:flex items-center gap-3">
-              <Link href={nav.ctaHref} className="btn-shine pulse-btn inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary text-sm font-bold px-6 py-2.5 rounded-xl transition-all shadow-md">
+              <Link href={resolveHref(nav.ctaHref)} className="btn-shine pulse-btn inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary text-sm font-bold px-6 py-2.5 rounded-xl transition-all shadow-md">
                 <i data-lucide="handshake" className="w-4 h-4" /> {nav.ctaLabel}
               </Link>
             </div>
@@ -190,7 +218,7 @@ export default function Header({ settings }: { settings?: SiteSettings }) {
 
         <div className="mt-16 space-y-4">
           {nav.links.map((l, i) =>
-            l.href === '#subsidiaries' ? (
+            isSubsidiariesLink(l.href) ? (
               <div key={i} className="border-b border-gray-100 pb-2">
                 <button type="button" className="mobile-dropdown-toggle flex w-full justify-between items-center text-lg font-medium text-gray-700 py-2" aria-expanded={mobileSubOpen} onClick={() => setMobileSubOpen(!mobileSubOpen)}>
                   <span>{l.label}</span>
@@ -198,12 +226,12 @@ export default function Header({ settings }: { settings?: SiteSettings }) {
                 </button>
                 <div className={`pl-4 space-y-2 mt-2 ${mobileSubOpen ? '' : 'hidden'}`}>
                   {subs.map((sub) => (
-                    <Link key={sub.href} href={sub.href} onClick={closeMobile} className="block text-base text-gray-600 mobile-link">{sub.label}</Link>
+                    <Link key={sub.href} href={resolveHref(sub.href)} onClick={closeMobile} className="block text-base text-gray-600 mobile-link">{sub.label}</Link>
                   ))}
                 </div>
               </div>
             ) : (
-              <Link key={i} href={l.href} onClick={closeMobile} className="block text-lg font-medium text-gray-700 hover:text-primary mobile-link">{l.label}</Link>
+              <Link key={i} href={resolveHref(l.href)} onClick={closeMobile} className="block text-lg font-medium text-gray-700 hover:text-primary mobile-link">{l.label}</Link>
             ),
           )}
         </div>
@@ -214,7 +242,7 @@ export default function Header({ settings }: { settings?: SiteSettings }) {
               <i data-lucide="phone" className="w-5 h-5" /> {topbar.phone}
             </a>
           )}
-          <Link href={nav.ctaHref} onClick={closeMobile} className="mobile-link block w-full text-center bg-secondary text-primary font-bold py-3 rounded-xl">
+          <Link href={resolveHref(nav.ctaHref)} onClick={closeMobile} className="mobile-link block w-full text-center bg-secondary text-primary font-bold py-3 rounded-xl">
             {nav.ctaLabel}
           </Link>
         </div>

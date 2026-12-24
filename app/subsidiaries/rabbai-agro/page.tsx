@@ -22,7 +22,7 @@ export default async function RabbaiPage() {
 
   return (
     <main>
-      {/* ── HERO ── */}
+      {/* ── HERO: RABBAI ── */}
       <section className="relative min-h-[85vh] flex items-end overflow-hidden bg-primary">
         <div className="absolute inset-0" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -34,12 +34,48 @@ export default async function RabbaiPage() {
             <i data-lucide="arrow-left" className="w-4 h-4" /> Back to RAHAM Group
           </Link>
           <div className="max-w-4xl">
+
+            {/* ── RABBAI LOGO ── */}
+            <div className="mb-8 flex flex-wrap items-center gap-4 sm:gap-5 w-fit max-w-full">
+              <div className="relative shrink-0 group">
+                <span
+                  className="absolute -inset-2 bg-secondary/35 rounded-2xl blur-xl opacity-60 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <div className="relative w-48 sm:w-56 h-14 sm:h-16 rounded-xl bg-white p-1.5 shadow-2xl ring-2 ring-secondary/70 group-hover:ring-secondary transition-all duration-300 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/uploads/2026-12/lumorarabbai.jpeg"
+                    alt="Rabbai logo"
+                    className="absolute inset-0 w-full h-full object-cover object-center scale-[1.18]"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <span
+                  className="absolute -bottom-1.5 -right-1.5 z-10 w-5 h-5 rounded-full bg-secondary border-2 border-primary shadow-lg flex items-center justify-center"
+                  aria-hidden="true"
+                >
+                  <i data-lucide="check" className="w-3 h-3 text-primary" />
+                </span>
+              </div>
+
+              <div className="hidden sm:flex flex-col justify-center border-l border-white/20 pl-4 sm:pl-5">
+                <span className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-secondary font-bold">
+                  Part of RAHAM Group
+                </span>
+                <span className="text-xs md:text-sm text-white/75 tracking-wide mt-1">
+                  Excellence · Integrity · Impact
+                </span>
+              </div>
+            </div>
+
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-5 py-2 rounded-full mb-6 border border-white/20">
               <span className="w-2 h-2 bg-secondary rounded-full" />
               <span className="text-sm font-medium tracking-wide">{c.hero.badge}</span>
             </div>
             <h1 className="font-heading text-4xl sm:text-5xl md:text-7xl font-bold text-white leading-[1.02] mb-3">
-              {c.hero.title}<em className="text-secondary italic">{c.hero.titleHighlight}</em>
+              {c.hero.title}<em className="text-secondary not-italic italic">{c.hero.titleHighlight}</em>
             </h1>
             <p className="font-heading text-2xl md:text-3xl text-white/80 italic mb-6">{c.hero.subtitle}</p>
             <p className="text-base md:text-lg text-white/85 max-w-3xl mb-8 leading-relaxed">{c.hero.intro}</p>
@@ -47,7 +83,7 @@ export default async function RabbaiPage() {
               <a href={mailto} className="btn-shine pulse-btn inline-flex items-center gap-2 bg-secondary hover:bg-secondaryDark text-primary font-bold px-7 py-3.5 rounded-xl transition shadow-xl">
                 {c.hero.ctaPrimary} <i data-lucide="arrow-right" className="w-5 h-5" />
               </a>
-              <a href="#divisions" className="inline-flex items-center gap-2 border-2 border-white/40 hover:border-white hover:bg-white/10 text-white font-semibold px-7 py-3.5 rounded-xl transition backdrop-blur-sm">
+              <a href="#services" className="inline-flex items-center gap-2 border-2 border-white/40 hover:border-white hover:bg-white/10 text-white font-semibold px-7 py-3.5 rounded-xl transition backdrop-blur-sm">
                 {c.hero.ctaSecondary}
               </a>
             </div>
