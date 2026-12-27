@@ -10,31 +10,45 @@ export interface UploadResult {
 export interface UploadOptions {
   /** Subfolder inside Blob storage — e.g. "documents", "images", "resources" */
   folder?: string;
+  /** Force image vs document validation. Auto-detected from extension if omitted. */
+  kind?: 'image' | 'file';
   /** Optional callback for progress (0–100) */
   onProgress?: (percent: number) => void;
 }
 
+const IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif', 'svg']);
+
+function detectKind(file: File): 'image' | 'file' {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  return IMAGE_EXTENSIONS.has(ext) ? 'image' : 'file';
+}
+
 /**
- * Upload any file directly to Vercel Blob.
- * Bypasses Vercel's 4.5 MB serverless limit — works up to 500 MB.
+ * Upload any file directly to Vercel Blob through the secured admin upload route.
+ * Bypasses Vercel's 4.5 MB serverless limit — works up to 50 MB for documents
+ * (and respects the image size limit for images).
  */
 export async function uploadFile(
   file: File,
   options: UploadOptions = {}
 ): Promise<UploadResult> {
   const { upload } = await import('@vercel/blob/client');
-  const { folder = 'uploads', onProgress } = options;
+  const { onProgress } = options;
+
+  const kind = options.kind ?? detectKind(file);
+  const folder = options.folder ?? (kind === 'image' ? 'raham/images' : 'raham/documents');
 
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
   const pathname = `${folder}/${Date.now()}-${safeName}`;
 
   const blob = await upload(pathname, file, {
     access: 'public',
-    handleUploadUrl: '/api/upload-document',
-    onUploadProgress: (p: any) => {
+    handleUploadUrl: '/api/admin/upload',
+    clientPayload: JSON.stringify({ kind }),
+    onUploadProgress: (p: { loaded?: number; total?: number; percentage?: number }) => {
       if (!onProgress) return;
       const pct =
-        p?.percentage ?? (p?.total ? (p.loaded / p.total) * 100 : 0);
+        p?.percentage ?? (p?.total ? ((p.loaded ?? 0) / p.total) * 100 : 0);
       onProgress(Math.min(100, Math.round(pct)));
     },
   });

@@ -4,14 +4,21 @@ import { cookies } from 'next/headers';
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import { SESSION_COOKIE, verifySessionToken } from '@/lib/auth';
 import {
-  ALL_TYPES, IMAGE_TYPES, MAX_FILE_BYTES, MAX_IMAGE_BYTES,
-  blobEnabled, errorMessage, kindOf, putFile, validateFile,
+  ALL_TYPES,
+  IMAGE_TYPES,
+  MAX_FILE_BYTES,
+  MAX_IMAGE_BYTES,
+  blobEnabled,
+  errorMessage,
+  kindOf,
+  putFile,
+  validateFile,
 } from '@/lib/blob';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-async function session() {
+async function getSession() {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
   return token ? verifySessionToken(token) : null;
@@ -23,16 +30,39 @@ function json(body: unknown, status: number) {
   return res;
 }
 
+/* Safely decide whether this upload is an image or a generic document. */
+function parseKind(pathname: string, clientPayload: string | null): 'image' | 'file' {
+  if (clientPayload) {
+    try {
+      const parsed = JSON.parse(clientPayload) as { kind?: string };
+      if (parsed?.kind === 'image' || parsed?.kind === 'file') {
+        return parsed.kind;
+      }
+    } catch {
+      /* fall through to path-based detection */
+    }
+  }
+  return kindOf(pathname) === 'image' ? 'image' : 'file';
+}
+
 export async function POST(req: Request) {
-  const user = await session();
-  if (!user) return json({ error: 'Your session expired. Please sign in again.' }, 401);
+  /* 1) Require an admin session before anything else */
+  const user = await getSession();
+  if (!user) {
+    return json({ error: 'Your session expired. Please sign in again.' }, 401);
+  }
+
+  /* 2) Blob must be configured */
   if (!blobEnabled()) {
-    return json({ error: 'Blob storage is not configured. Add BLOB_READ_WRITE_TOKEN to your environment and restart.' }, 503);
+    return json(
+      { error: 'Blob storage is not configured. Add BLOB_READ_WRITE_TOKEN to your environment and restart.' },
+      503
+    );
   }
 
   const contentType = req.headers.get('content-type') || '';
 
-  /* Mode A — direct multipart upload (fallback path, still real progress) */
+  /* ── Mode A — direct multipart upload (fallback path; real progress) ── */
   if (contentType.includes('multipart/form-data')) {
     let form: FormData;
     try {
@@ -40,16 +70,28 @@ export async function POST(req: Request) {
     } catch {
       return json({ error: 'Expected multipart form data.' }, 400);
     }
+
     const file = form.get('file');
-    if (!(file instanceof File)) return json({ error: 'No file was provided.' }, 400);
+    if (!(file instanceof File)) {
+      return json({ error: 'No file was provided.' }, 400);
+    }
 
     const problem = validateFile(file);
     if (problem) return json({ error: problem }, 400);
 
     try {
       const blob = await putFile(file);
+      if (!blob?.url) {
+        return json({ error: 'Blob storage did not return a URL.' }, 502);
+      }
       return json(
-        { url: blob.url, pathname: blob.pathname, name: file.name, size: file.size, contentType: blob.contentType },
+        {
+          url: blob.url,
+          pathname: blob.pathname,
+          name: file.name,
+          size: file.size,
+          contentType: blob.contentType,
+        },
         200
       );
     } catch (e) {
@@ -57,7 +99,7 @@ export async function POST(req: Request) {
     }
   }
 
-  /* Mode B — client upload handshake: browser sends the file straight to the blob store */
+  /* ── Mode B — client upload handshake (browser uploads straight to Blob) ── */
   let body: HandleUploadBody;
   try {
     body = (await req.json()) as HandleUploadBody;
@@ -70,21 +112,19 @@ export async function POST(req: Request) {
       body,
       request: req,
       onBeforeGenerateToken: async (pathname, clientPayload) => {
-        const who = await session();
-        if (!who) throw new Error('Your session expired. Please sign in again.');
-
-        let kind: 'image' | 'file' = 'file';
-        try {
-          const parsed = clientPayload ? (JSON.parse(clientPayload) as { kind?: string }) : null;
-          if (parsed?.kind === 'image') kind = 'image';
-        } catch {
-          kind = kindOf(pathname);
+        /* Re-verify the session before issuing any token */
+        const who = await getSession();
+        if (!who) {
+          throw new Error('Your session expired. Please sign in again.');
         }
+
+        const kind = parseKind(pathname, clientPayload);
 
         return {
           allowedContentTypes: kind === 'image' ? IMAGE_TYPES : ALL_TYPES,
           maximumSizeInBytes: kind === 'image' ? MAX_IMAGE_BYTES : MAX_FILE_BYTES,
           addRandomSuffix: true,
+          allowOverwrite: false,
           cacheControlMaxAge: 31536000,
           tokenPayload: JSON.stringify({ user: who.u, kind, pathname }),
         };
