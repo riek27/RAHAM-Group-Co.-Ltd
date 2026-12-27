@@ -32,8 +32,7 @@ const ADMIN_NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: '/admin/homepage', label: 'Homepage', icon: 'fas fa-home' },
       { href: '/admin/about', label: 'About Us', icon: 'fas fa-info-circle' },
-      { href: '/admin/leadership', label: 'Leadership', icon: 'fas fa-users' },
-      { href: '/admin/subsidiaries', label: 'Subsidiaries', icon: 'fas fa-building' },
+      { href: '/admin/company-profile', label: 'Company Profile', icon: 'fas fa-id-card' },
       { href: '/admin/services', label: 'Services', icon: 'fas fa-concierge-bell' },
       { href: '/admin/projects', label: 'Projects', icon: 'fas fa-folder-open' },
       { href: '/admin/news', label: 'News', icon: 'fas fa-newspaper' },

@@ -57,6 +57,31 @@ export const SECTIONS: { key: keyof HomeContent; label: string; icon: string; fi
       a('lead', 'Lead paragraph'), a('body', 'Body paragraph'), t('quote', 'Quote'),
       lines('checks', 'Governance checklist'),
       { key: 'cards', label: 'Governance cards', type: 'list', titleKey: 'title', itemLabel: 'Card', newItem: { icon: 'users', title: 'New card', desc: '', tag: '' }, fields: [icon(), t('title', 'Title'), a('desc', 'Description'), t('tag', 'Footer tag')] },
+      {
+        key: 'managingDirector',
+        label: 'Managing Director Spotlight',
+        type: 'group',
+        hint: 'Featured subsidiary leader card shown alongside the four governance cards.',
+        fields: [
+          t('name', 'Full name'),
+          { key: 'role', label: 'Role / title', type: 'text', placeholder: 'Managing Director, Ayiikos Engineering' },
+          { key: 'company', label: 'Company / subsidiary', type: 'text', placeholder: 'Ayiikos Engineering' },
+          {
+            key: 'photo',
+            label: 'Portrait photo',
+            type: 'image',
+            hint: 'Uploads to the same blob store as other images. Recommended: vertical portrait, 3:4 ratio.',
+          },
+          a('bio1', 'Biography — paragraph 1', 4),
+          a('bio2', 'Biography — paragraph 2', 4),
+          {
+            key: 'highlights',
+            label: 'Highlights / focus areas',
+            type: 'lines',
+            hint: 'One highlight per line. Shown as chips on the card.',
+          },
+        ],
+      },
     ],
   },
   {

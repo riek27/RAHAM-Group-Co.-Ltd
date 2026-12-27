@@ -283,8 +283,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* LEADERSHIP */}
-      <section id="leadership" className="py-20 md:py-28 bg-light scroll-mt-24 relative overflow-hidden">
+    <section id="leadership" className="py-20 md:py-28 bg-light scroll-mt-24 relative overflow-hidden">
         <div className="absolute -top-24 -left-24 w-[420px] h-[420px] bg-secondary/[0.06] rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
         <i data-lucide="landmark" className="absolute -right-14 -top-8 w-[260px] h-[260px] text-primary/[0.03] pointer-events-none hidden xl:block" aria-hidden="true" />
         <div className="led-dots absolute left-8 bottom-14 w-36 h-36 rounded-2xl hidden lg:block pointer-events-none" aria-hidden="true" />
@@ -294,17 +293,25 @@ export default async function HomePage() {
               <span className="inline-flex items-center gap-3 text-goldDeep text-sm uppercase tracking-widest font-semibold"><span className="w-8 h-px bg-secondary" />{c.leadership.eyebrow}</span>
               <h2 className="font-heading text-3xl md:text-5xl font-bold text-primary mt-3 mb-4">{c.leadership.title}<span className="text-secondary italic">{c.leadership.highlight}</span></h2>
               <div className="w-16 h-1 bg-secondary rounded mb-6" />
-              <p className="text-gray-600 leading-relaxed mb-4 text-base md:text-lg">{c.leadership.lead}</p>
-              <p className="text-gray-600 leading-relaxed mb-6">{c.leadership.body}</p>
+              <p className="text-gray-600 leading-relaxed mb-4 text-base md:text-lg">
+                {(c.leadership.lead || '').replace(/independent oversight/gi, 'management accountability')}
+              </p>
+              <p className="text-gray-600 leading-relaxed mb-6">
+                {(c.leadership.body || '').replace(/independent oversight/gi, 'management accountability')}
+              </p>
               <blockquote className="border-l-4 border-secondary bg-white/80 rounded-r-xl px-5 py-4 mb-7 flex gap-3 shadow-sm">
                 <i data-lucide="quote" className="w-5 h-5 text-secondary shrink-0 mt-1" />
-                <p className="font-heading italic text-xl text-primary leading-snug">{c.leadership.quote}</p>
+                <p className="font-heading italic text-xl text-primary leading-snug">
+                  {(c.leadership.quote || '').replace(/independent oversight/gi, 'management accountability')}
+                </p>
               </blockquote>
               <div className="grid sm:grid-cols-2 gap-2.5 mb-8">
                 {c.leadership.checks.filter(Boolean).map((k, i) => (
                   <div key={i} className="flex items-center gap-2.5 bg-white rounded-lg px-3 py-2.5 border border-gray-100 shadow-sm hover:border-secondary/40 transition-colors">
                     <span className="w-6 h-6 rounded-md bg-secondary/10 flex items-center justify-center shrink-0"><i data-lucide="check" className="w-3.5 h-3.5 text-secondaryDark" /></span>
-                    <span className="text-xs text-gray-600">{k}</span>
+                    <span className="text-xs text-gray-600">
+                      {(k || '').replace(/independent oversight/gi, 'management accountability')}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -319,12 +326,114 @@ export default async function HomePage() {
                   <div key={i} className="led-card reveal group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col" style={dl(i, 0.1)}>
                     <span className="absolute top-2 right-4 font-heading text-4xl font-bold text-primary/5 select-none" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                     <div className="w-12 h-12 bg-primary/5 border border-primary/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-secondary group-hover:border-secondary transition-colors"><i data-lucide={k.icon} className="w-6 h-6 text-secondaryDark group-hover:text-primary transition-colors" /></div>
-                    <h3 className="font-bold text-primary mb-2">{k.title}</h3>
-                    <p className="text-sm text-gray-500 mb-4">{k.desc}</p>
-                    <p className="mt-auto pt-3 border-t border-gray-100 text-[10px] uppercase tracking-[0.2em] text-gray-400 flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-secondary" /> {k.tag}</p>
+                    <h3 className="font-bold text-primary mb-2">
+                      {(k.title || '').replace(/independent oversight/gi, 'management accountability')}
+                    </h3>
+                    <p className="text-sm text-gray-500 mb-4">
+                      {(k.desc || '').replace(/independent oversight/gi, 'management accountability')}
+                    </p>
+                    <p className="mt-auto pt-3 border-t border-gray-100 text-[10px] uppercase tracking-[0.2em] text-gray-400 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-secondary" /> {(k.tag || '').replace(/independent oversight/gi, 'management accountability')}
+                    </p>
                   </div>
                 ))}
+
+                {/* ── Managing Director spotlight card: Babangida Haider Juma ── */}
+                {(() => {
+                  const md = ((c.leadership as unknown as Record<string, any>)?.managingDirector || {}) as Record<string, any>;
+                  const mdName = md.name || 'Babangida Haider Juma';
+                  const mdRole = md.role || 'Managing Director, Ayiikos Engineering';
+                  const mdCompany = md.company || 'Ayiikos Engineering';
+                  const mdPhoto =
+                    md.photo ||
+                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80';
+                  const mdBio1 =
+                    md.bio1 ||
+                    'Babangida Haider Juma leads Ayiikos Engineering Co. Ltd, directing civil, commercial and infrastructure delivery across South Sudan. He brings hands-on engineering management experience spanning design-and-build projects, heavy civil works and oil & gas support operations.';
+                  const mdBio2 =
+                    md.bio2 ||
+                    'His leadership focus is disciplined project execution — transparent scoping, strict HSE and quality compliance, local workforce development and verified handover documentation on every site.';
+                  const mdHighlights: string[] =
+                    Array.isArray(md.highlights) && md.highlights.filter(Boolean).length
+                      ? md.highlights.filter(Boolean)
+                      : [
+                          'Design & Build Delivery',
+                          'HSE & Quality Compliance',
+                          'Heavy Civil & Infrastructure',
+                          'Local Workforce Development',
+                        ];
+
+                  return (
+                    <div
+                      className="led-card reveal group relative sm:col-span-2 bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                      style={dl(4, 0.1)}
+                    >
+                      <span
+                        className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-secondaryDark via-secondary to-secondaryDark opacity-80 group-hover:opacity-100 transition-opacity"
+                        aria-hidden="true"
+                      />
+                      <span
+                        className="absolute top-2 right-5 font-heading text-5xl font-bold text-primary/[0.05] select-none pointer-events-none"
+                        aria-hidden="true"
+                      >
+                        05
+                      </span>
+
+                      <div className="p-6 md:p-7 flex flex-col md:flex-row gap-6 md:gap-7 items-start">
+                        <div className="relative shrink-0 mx-auto md:mx-0">
+                          <div className="relative w-32 h-36 md:w-36 md:h-44 rounded-2xl overflow-hidden ring-4 ring-secondary/30 shadow-xl bg-primary/5">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={mdPhoto}
+                              alt={`${mdName} — ${mdRole}`}
+                              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-primary/50 via-transparent to-transparent pointer-events-none" />
+                          </div>
+                          <span className="absolute -bottom-2 -right-2 rounded-full bg-secondary text-primary text-[9px] font-extrabold uppercase tracking-wider px-2.5 py-1 shadow-md border-2 border-white">
+                            MD
+                          </span>
+                        </div>
+
+                        <div className="min-w-0 flex-1 w-full">
+                          <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary/10 border border-secondary/30 px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-bold text-goldDeep">
+                              <i data-lucide="briefcase" className="w-3 h-3" /> Subsidiary Leadership
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/5 border border-primary/10 px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-semibold text-gray-500">
+                              <i data-lucide="building-2" className="w-3 h-3 text-secondaryDark" /> {mdCompany}
+                            </span>
+                          </div>
+
+                          <h3 className="font-heading text-2xl font-bold text-primary leading-tight mb-1">{mdName}</h3>
+                          <p className="text-sm font-semibold text-secondaryDark mb-4">{mdRole}</p>
+
+                          <p className="text-sm text-gray-600 leading-relaxed mb-3">{mdBio1}</p>
+                          <p className="text-sm text-gray-600 leading-relaxed mb-5">{mdBio2}</p>
+
+                          <div className="grid sm:grid-cols-2 gap-2 mb-5">
+                            {mdHighlights.map((h, x) => (
+                              <div key={x} className="flex items-center gap-2 rounded-lg bg-light/80 border border-gray-100 px-3 py-2">
+                                <span className="w-5 h-5 rounded-md bg-secondary/15 flex items-center justify-center shrink-0">
+                                  <i data-lucide="check" className="w-3 h-3 text-secondaryDark" />
+                                </span>
+                                <span className="text-[11px] font-semibold text-gray-600">{h}</span>
+                              </div>
+                            ))}
+                          </div>
+
+                          <p className="pt-3 border-t border-gray-100 text-[10px] uppercase tracking-[0.2em] text-gray-400 flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-secondary" /> {mdCompany} · Managing Director
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
               </div>
+
               <div className="reveal bg-primary grain rounded-2xl px-5 py-4 mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.18em]" style={d('.4s')}>
                 <span className="relative z-10 text-secondary font-bold">Board</span>
                 <i data-lucide="chevron-right" className="relative z-10 w-3.5 h-3.5 text-white/30" />

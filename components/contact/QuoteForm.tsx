@@ -4,6 +4,8 @@ import { useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import type { ContactContent } from '@/lib/contact';
 
+const DEFAULT_WEB3FORMS_KEY = 'a880b517-b7fb-408c-bc62-0bce432da43e';
+
 type Values = {
   name: string; email: string; phone: string; company: string;
   sector: string; location: string; budget: string; timeline: string; message: string;
@@ -42,7 +44,9 @@ export default function QuoteForm({
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<number | null>(null);
 
-  const hasKey = settings.accessKey.trim().length > 0;
+  // Use admin key if present, otherwise fall back to the built-in Web3Forms key
+  const accessKey = (settings.accessKey || '').trim() || DEFAULT_WEB3FORMS_KEY;
+  const hasKey = accessKey.length > 0;
 
   const set = (k: keyof Values) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const v = e.target.value;
@@ -67,21 +71,21 @@ export default function QuoteForm({
   ].filter(Boolean).length;
 
   const brief = () => {
-  const lines: (string | false)[] = [
-    `Name: ${values.name.trim()}`,
-    `Email: ${values.email.trim()}`,
-    values.phone.trim() ? `Phone: ${values.phone.trim()}` : false,
-    values.company.trim() ? `Organisation: ${values.company.trim()}` : false,
-    `Sector: ${values.sector}`,
-    values.location.trim() ? `Project location: ${values.location.trim()}` : false,
-    values.budget ? `Budget range: ${values.budget}` : false,
-    values.timeline ? `Timeline: ${values.timeline}` : false,
-    '',
-    'Project brief:',
-    values.message.trim(),
-  ];
-  return lines.filter((l): l is string => l !== false).join('\n');
-};
+    const lines: (string | false)[] = [
+      `Name: ${values.name.trim()}`,
+      `Email: ${values.email.trim()}`,
+      values.phone.trim() ? `Phone: ${values.phone.trim()}` : false,
+      values.company.trim() ? `Organisation: ${values.company.trim()}` : false,
+      `Sector: ${values.sector}`,
+      values.location.trim() ? `Project location: ${values.location.trim()}` : false,
+      values.budget ? `Budget range: ${values.budget}` : false,
+      values.timeline ? `Timeline: ${values.timeline}` : false,
+      '',
+      'Project brief:',
+      values.message.trim(),
+    ];
+    return lines.filter((l): l is string => l !== false).join('\n');
+  };
 
   const copyBrief = async () => {
     const text = brief();
@@ -122,7 +126,7 @@ export default function QuoteForm({
     if (botcheck) { setStatus('success'); return; }
 
     if (!hasKey) {
-      const subject = `${settings.subject} — ${values.sector}`;
+      const subject = `${settings.subject || 'Quote request'} — ${values.sector}`;
       window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief())}`;
       setStatus('mailto');
       return;
@@ -135,8 +139,8 @@ export default function QuoteForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          access_key: settings.accessKey.trim(),
-          subject: `${settings.subject} — ${values.sector}`,
+          access_key: accessKey,
+          subject: `${settings.subject || 'New Quote Request — RAHAM Group Website'} — ${values.sector}`,
           from_name: 'RAHAM Website Quote Form',
           name: values.name.trim(),
           email: values.email.trim(),
@@ -181,6 +185,7 @@ export default function QuoteForm({
       </p>
     ) : null;
 
+  /* ── THANK YOU MESSAGE AFTER FORM SENT ── */
   if (status === 'success') {
     return (
       <div className="bg-white rounded-[2rem] border border-gray-100 shadow-sm p-8 md:p-12 text-center" role="status">
@@ -191,8 +196,13 @@ export default function QuoteForm({
             <i className="fas fa-check text-2xl text-white" aria-hidden="true" />
           </span>
         </span>
-        <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary mb-3">{settings.successTitle}</h3>
-        <p className="text-gray-600 text-sm leading-relaxed max-w-md mx-auto mb-6">{settings.successBody}</p>
+        <h3 className="font-heading text-2xl md:text-3xl font-bold text-primary mb-3">
+          {settings.successTitle || 'Thank you! Your message has been sent.'}
+        </h3>
+        <p className="text-gray-600 text-sm leading-relaxed max-w-md mx-auto mb-6">
+          {settings.successBody ||
+            'We have received your quote request and routed it to the right subsidiary desk. Expect a scoped reply within one working day.'}
+        </p>
         <div className="flex flex-wrap justify-center gap-2 mb-8">
           <span className="text-[11px] bg-secondary/10 border border-secondary/30 text-secondaryDark font-bold px-3 py-1.5 rounded-full">{values.sector}</span>
           <span className="text-[11px] bg-light border border-gray-200 text-gray-600 font-bold px-3 py-1.5 rounded-full">{values.email}</span>
@@ -238,7 +248,7 @@ export default function QuoteForm({
         <div role="alert" className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 mb-6">
           <i className="fas fa-exclamation-triangle mt-0.5 text-red-500" aria-hidden="true" />
           <div className="text-xs text-red-700 leading-relaxed">
-            <p className="font-bold mb-0.5">We couldn\u2019t send that.</p>
+            <p className="font-bold mb-0.5">We couldn’t send that.</p>
             <p>{errorMsg}</p>
             <a href={`mailto:${fallbackEmail}`} className="inline-flex items-center gap-1.5 mt-2 font-bold text-red-700 underline underline-offset-2">
               <i className="fas fa-envelope" aria-hidden="true" /> {fallbackEmail}
